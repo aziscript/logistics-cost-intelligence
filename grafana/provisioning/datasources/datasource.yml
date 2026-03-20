@@ -1,0 +1,20 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL
+    uid: logistics-pg
+    type: postgres
+    url: host.docker.internal:5432
+    database: logistics_platform
+    user: postgres
+    secureJsonData:
+      password: postgres123
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+      postgresVersion: 1400
+      timescaledb: false
+    isDefault: true
+    editable: false
